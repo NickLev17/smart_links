@@ -1,0 +1,9 @@
+syntax = "proto3";
+package geo;
+
+service GeoResolver {
+  rpc Resolve(ResolveRequest) returns (ResolveResponse);
+}
+
+message ResolveRequest { string ip = 1; }
+message ResolveResponse { string country_code = 1; }

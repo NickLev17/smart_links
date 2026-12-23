@@ -1,0 +1,20 @@
+services:
+  linkd:
+    build: ../services/linkd
+    ports:
+      - "8080:8080"
+    depends_on:
+      - geo-resolver
+      - rule-admin
+
+  geo-resolver:
+    build:
+      context: ..
+      dockerfile: services/geo-resolver/Dockerfile
+    ports:
+      - "50051:50051"
+
+  rule-admin:
+    build: ../services/rule-admin
+    ports:
+      - "8081:8081"

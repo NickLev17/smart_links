@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: linkd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: linkd
+  template:
+    metadata:
+      labels:
+        app: linkd
+    spec:
+      containers:
+        - name: linkd
+          image: docker-linkd:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: geo-resolver
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: geo-resolver
+  template:
+    metadata:
+      labels:
+        app: geo-resolver
+    spec:
+      containers:
+        - name: geo-resolver
+          image: docker-geo-resolver:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 50051
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rule-admin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rule-admin
+  template:
+    metadata:
+      labels:
+        app: rule-admin
+    spec:
+      containers:
+        - name: rule-admin
+          image: docker-rule-admin:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081

@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: linkd
+spec:
+  selector:
+    app: linkd
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: geo-resolver
+spec:
+  selector:
+    app: geo-resolver
+  ports:
+    - port: 50051
+      targetPort: 50051
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rule-admin
+spec:
+  selector:
+    app: rule-admin
+  ports:
+    - port: 8081
+      targetPort: 8081
