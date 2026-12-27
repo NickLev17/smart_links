@@ -9,7 +9,8 @@
 
 TEST_CASE("PluginRegistry: правило из .so матчится на фикстуре 23:59:59", "[plugin]")
 {
-    PluginRegistry reg("/home/ubuntu/Desktop/smart-links/build");
+    std::filesystem::path build_dir = BUILD_DIR;
+    PluginRegistry reg(build_dir.string());
     auto rules = reg.load_all();
 
     REQUIRE(rules.size() >= 1);
@@ -20,11 +21,14 @@ TEST_CASE("PluginRegistry: правило из .so матчится на фик�
 
 TEST_CASE("PluginRegistry: правило появилось без рестарта процесса", "[plugin]")
 {
-    std::string dir = "/home/ubuntu/Desktop/smart-links/build";
+    std::filesystem::path build_dir = BUILD_DIR;
+    std::string dir = build_dir.string();
 
-    REQUIRE(std::filesystem::copy_file("/home/ubuntu/Desktop/smart-links/build/libtime_rule.so",
-                                     dir + "/libtime_rule_copy.so",
-                                     std::filesystem::copy_options::overwrite_existing));
+    std::filesystem::path so_src = build_dir / "libtime_rule.so";
+    REQUIRE(std::filesystem::exists(so_src));
+
+    REQUIRE(std::filesystem::copy_file(so_src, build_dir / "libtime_rule_copy.so",
+                                       std::filesystem::copy_options::overwrite_existing));
 
     PluginRegistry reg(dir);
     REQUIRE(reg.load_all().size() >= 2);
