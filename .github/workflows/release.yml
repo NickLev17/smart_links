@@ -1,5 +1,3 @@
-name: Release
-
 on:
   push:
     tags: [ 'v*' ]
@@ -17,8 +15,6 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.tag || github.ref }}
 
       - name: Install system dependencies
         run: |
