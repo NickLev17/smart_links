@@ -38,6 +38,9 @@ jobs:
       - name: Run tests
         run: ctest --test-dir build --output-on-failure -j 2
 
+      - name: Build DEB package
+        run: cpack --config build/CPackConfig.cmake -B build/packages
+
       - name: Upload artifacts to release
         uses: softprops/action-gh-release@v2
         with:
@@ -45,3 +48,4 @@ jobs:
             build/rule-admin
             build/linkd
             build/geo-resolver
+            build/packages/*.deb
