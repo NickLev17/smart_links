@@ -71,6 +71,9 @@ if(Catch2_FOUND)
         tests/plugin_test.cpp
     )
     target_include_directories(tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_compile_definitions(tests PRIVATE
+    PROJECT_BUILD_DIR="${CMAKE_BINARY_DIR}"
+)
     target_link_libraries(tests PRIVATE core predicates loader Catch2::Catch2WithMain)
     enable_testing()
     add_test(NAME step1 COMMAND tests)
