@@ -21,8 +21,12 @@ jobs:
             libsqlite3-dev \
             libgrpc++-dev libgrpc-dev protobuf-compiler libprotobuf-dev \
             libabsl-dev \
-            libc-ares-dev libgpr-dev libupb-dev libaddress-sorting-dev \
+            libc-ares-dev \
             catch2
+
+      - name: Locate gRPC bundled libraries
+        run: |
+          dpkg -L libgrpc-dev | grep -E 'libgpr|libupb|libaddress_sorting' || true
 
       - name: Configure CMake (Release)
         run: >
